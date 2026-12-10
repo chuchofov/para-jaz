@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10152c">
+<title>Para Jaz ❤️</title>
+<style>
+:root{--night:#10152c;--pink:#ff9fcb;--soft:#ffd9eb;--gold:#ffe7a6;--ink:#27304d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 0%,#30345f 0,#171d3a 43%,#0c1024 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 8% 18%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 42%,#fff 99%,transparent),radial-gradient(1px 1px at 22% 58%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 62% 33%,#fff 99%,transparent),radial-gradient(1px 1px at 43% 8%,#fff 99%,transparent),radial-gradient(1px 1px at 95% 75%,#fff 99%,transparent);background-size:360px 300px}
+.wrap{width:min(100% - 32px,900px);margin:auto;padding:44px 0 54px;position:relative}
+header{text-align:center;margin-bottom:28px}
+.eyebrow{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#c5c9ed}
+h1{font-size:clamp(2.1rem,7vw,4.2rem);font-weight:400;line-height:1.05;margin:13px 0 10px;text-shadow:0 0 30px #ff9fcb55}
+.subtitle{font:14px system-ui,sans-serif;color:#d4d7ec;margin:0}
+.card{background:#ffffff0d;border:1px solid #ffffff20;border-radius:24px;backdrop-filter:blur(12px);box-shadow:0 20px 70px #0003}
+.letter{padding:22px 24px;margin:0 auto 24px;max-width:680px;text-align:center}
+.letter h2{font-weight:400;font-size:1.55rem;margin:0 0 8px;color:var(--soft)}
+.letter p{font:14px/1.65 system-ui,sans-serif;color:#e1e3f3;margin:0 auto 16px;max-width:520px}
+button{font:600 13px system-ui,sans-serif;cursor:pointer;border:0;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.open-letter{border-radius:999px;padding:12px 20px;color:#42243a;background:linear-gradient(135deg,#ffe3ef,#ff9fcb);box-shadow:0 7px 24px #ff9fcb35}
+.music{padding:20px 22px;margin:0 auto 24px;max-width:680px;text-align:center}
+.music h2{font-weight:400;font-size:1.4rem;margin:0 0 8px;color:var(--soft)}
+.music p{font:13px/1.5 system-ui,sans-serif;color:#d4d7ec;margin:0 auto 12px}
+.music-player{max-width:420px;margin:0 auto;overflow:hidden;border-radius:14px;background:#090d20;display:none}
+.music-player iframe{display:block;border:0;min-height:200px}
+.music .music-note{font-size:11px;color:#bfc4e0;margin:10px 0 0}
+.scene-card{padding:16px 16px 20px;overflow:hidden}
+.scene-heading{text-align:center;margin:2px 0 10px}
+.scene-heading h2{font-weight:400;font-size:1.55rem;margin:0 0 5px}
+.scene-heading p{font:12px system-ui,sans-serif;color:#c9cce4;margin:0}
+.sky{height:310px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#171d3d 0%,#24274a 60%,#33345b 100%)}
+.moon{position:absolute;width:54px;height:54px;border-radius:50%;background:#fff0c7;right:13%;top:30px;box-shadow:0 0 35px #ffe7a688,0 0 80px #ffe7a633}
+.moon:after{content:"";position:absolute;width:48px;height:48px;border-radius:50%;background:#202344;left:14px;top:-7px}
+.starfield{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 10% 20%,#fff 98%,transparent),radial-gradient(1px 1px at 25% 40%,#ffe8b2 98%,transparent),radial-gradient(2px 2px at 42% 16%,#fff 98%,transparent),radial-gradient(1px 1px at 65% 28%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 85% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 92% 48%,#fff 98%,transparent),radial-gradient(1px 1px at 55% 52%,#fff 98%,transparent);opacity:.85}
+.hill{position:absolute;width:130%;height:190px;left:-15%;bottom:-75px;border-radius:50% 50% 0 0;background:linear-gradient(145deg,#3d705f,#1d4c4a 70%);transform:rotate(-5deg)}
+.hill:after{content:"";position:absolute;inset:24px 0 0;border-radius:50% 50% 0 0;background:linear-gradient(90deg,#254e4c,#2d6255)}
+.house{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);width:116px;height:80px;background:#e5bda2;border:3px solid #8d6b70;border-radius:5px 5px 2px 2px;z-index:2;box-shadow:0 0 25px #ffcf8c35}
+.roof{position:absolute;left:-13px;top:-37px;width:136px;height:50px;background:#6d526c;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 3px 1px #30243d)}
+.window{position:absolute;width:25px;height:32px;left:43px;top:22px;background:#ffe7a6;border:3px solid #9b7075;box-shadow:0 0 19px #ffe7a688}
+.window:before,.window:after{content:"";position:absolute;background:#9b7075}
+.window:before{width:3px;height:100%;left:8px}.window:after{height:3px;width:100%;top:12px}
+.door{position:absolute;width:19px;height:36px;bottom:0;right:9px;background:#8a5965;border-radius:9px 9px 0 0}
+.roofline{position:absolute;z-index:3;bottom:168px;left:50%;width:150px;height:3px;transform:translateX(-50%);background:#9a7a86;border-radius:50%}
+.people{position:absolute;z-index:4;bottom:169px;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:5px;transition:gap .45s}
+.person{width:20px;height:28px;position:relative;transition:transform .45s}
+.person .head{position:absolute;width:15px;height:15px;border-radius:50%;top:0;left:2px;background:#f1c6ae;box-shadow:inset -2px -1px #d69d91}
+.person .body{position:absolute;bottom:0;left:0;width:20px;height:17px;border-radius:9px 9px 4px 4px;background:#a9b6db}
+.person.two .body{background:#e89dbb}
+.people.loved{gap:1px}.people.loved .person:first-child{transform:translateX(2px)}.people.loved .person:last-child{transform:translateX(-2px)}
+.heart-burst{position:absolute;z-index:6;left:50%;bottom:195px;pointer-events:none}
+.heart{position:absolute;color:#ff9fc9;font:20px system-ui,sans-serif;animation:floatHeart 1.65s ease-out forwards;text-shadow:0 0 12px #ff8fbd}
+@keyframes floatHeart{0%{opacity:0;transform:translate(-50%,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)), -95px) scale(1.2)}}
+.stars{display:flex;justify-content:center;gap:clamp(14px,5vw,44px);margin:20px 0 12px}
+.star-btn{width:74px;height:74px;border-radius:50%;background:#ffffff0d;border:1px solid #ffffff25;color:#ffe6a4;font-size:37px;display:grid;place-items:center;position:relative}
+.star-btn:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid transparent;transition:.25s}
+.star-btn.active{background:#ffe7a61c;box-shadow:0 0 25px #ffe7a655;color:#fff1b9}
+.star-btn.active:after{border-color:#ffe7a688;box-shadow:0 0 20px #ffe7a655}
+.star-btn small{position:absolute;bottom:-20px;font:10px system-ui,sans-serif;color:#c8cbe4;white-space:nowrap}
+.poem{min-height:116px;padding:18px 20px;text-align:center;margin-top:27px;display:flex;flex-direction:column;justify-content:center}
+.poem .hint{font:12px system-ui,sans-serif;color:#c7cbe5}
+.poem h3{font-size:1.25rem;font-weight:400;color:#ffd4e8;margin:0 0 8px}
+.poem p{font-size:1.05rem;line-height:1.55;margin:0;color:#fff}
+.footer{text-align:center;color:#aeb4d5;font:11px system-ui,sans-serif;margin-top:18px}
+.modal{position:fixed;inset:0;background:#080b1bd9;display:none;place-items:center;padding:20px;z-index:20}
+.modal.show{display:grid}
+.letter-paper{max-width:520px;width:100%;background:linear-gradient(145deg,#fff8f3,#ffeaf2);color:#493849;border-radius:20px;padding:30px 28px;box-shadow:0 25px 90px #0008;position:relative}
+.letter-paper .tiny{font:10px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a47a91}
+.letter-paper h2{font-size:2rem;font-weight:400;margin:12px 0 18px}
+.letter-text{font-size:1.08rem;line-height:1.75;min-height:150px;white-space:pre-wrap}
+.close{margin-top:18px;padding:10px 17px;border-radius:999px;background:#6c4c68;color:#fff}
+@media(max-width:520px){.wrap{padding-top:30px}.letter{padding:20px 16px}.scene-card{padding:12px}.sky{height:285px}.house{bottom:82px}.people{bottom:159px}.roofline{bottom:158px}.heart-burst{bottom:185px}.star-btn{width:65px;height:65px;font-size:32px}.poem{padding:16px 12px}.moon{right:12%;top:25px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <div class="eyebrow">un pequeño detalle hecho con cariño</div>
+  <h1>Un universo para ti ✦</h1>
+  <p class="subtitle">Hay cosas bonitas que merecen su propio cielo.</p>
+</header>
+
+<section class="letter card">
+  <h2>Antes de mirar las estrellas…</h2>
+  <p>Hay algo que quiero decirte. Preparé esta pequeña sorpresa pensando en ti.</p>
+  <button class="open-letter" id="openLetter">♡ Abrir mi carta</button>
+</section>
+
+<section class="music card" aria-label="Canción para Jaz">
+  <h2>Una canción para ti ♡</h2>
+  <p>Quise acompañar este pequeño detalle con una canción especial.</p>
+  <div id="musicPlayer" class="music-player">
+    <iframe id="youtubeMusic" title="Canción para Jaz" width="100%" height="200"
+      src="about:blank" allow="autoplay; encrypted-media; picture-in-picture"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <p class="music-note">La música comienza cuando abras tu carta. ♡</p>
+</section>
+
+<section class="scene-card card">
+  <div class="scene-heading">
+    <h2>Nuestro pequeño rincón</h2>
+    <p>Elige una estrella y descubre lo que guarda para ti.</p>
+  </div>
+  <div class="sky" aria-label="Una casita en una colina bajo un cielo estrellado">
+    <div class="starfield"></div><div class="moon"></div>
+    <div class="hill"></div>
+    <div class="house"><div class="roof"></div><div class="window"></div><div class="door"></div></div>
+    <div class="roofline"></div>
+    <div class="people" id="people">
+      <div class="person"><div class="head"></div><div class="body"></div></div>
+      <div class="person two"><div class="head"></div><div class="body"></div></div>
+    </div>
+    <div class="heart-burst" id="heartBurst"></div>
+  </div>
+
+  <div class="stars">
+    <button class="star-btn" data-star="0" aria-label="Primera estrella">✦<small>Estrella 1</small></button>
+    <button class="star-btn" data-star="1" aria-label="Segunda estrella">✦<small>Estrella 2</small></button>
+    <button class="star-btn" data-star="2" aria-label="Tercera estrella">✦<small>Estrella 3</small></button>
+  </div>
+
+  <div class="poem card" aria-live="polite" id="poem">
+    <div class="hint">Toca una de las tres estrellas ✨</div>
+  </div>
+</section>
+<p class="footer">Hecho especialmente para sacarte una sonrisa. ♡</p>
+</main>
+
+<div class="modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+  <div class="letter-paper">
+    <div class="tiny">para alguien muy especial</div>
+    <h2 id="letterTitle">Para Jaz ♡</h2>
+    <div class="letter-text" id="letterText"></div>
+    <button class="close" id="closeLetter">Cerrar con cariño</button>
+  </div>
+</div>
+
+<script>
+const poems = [
+  {title:"Primera estrella", text:"Si pudiera pedir un deseo, sería que nunca te falten motivos para sonreír. Porque tu sonrisa tiene algo que hace más bonito cualquier día."},
+  {title:"Segunda estrella", text:"No sé qué tenga preparado el destino, pero me gusta coincidir contigo. A veces, las personas más especiales llegan sin hacer ruido."},
+  {title:"Tercera estrella", text:"Si alguna noche miras al cielo, recuerda que en algún lugar hay alguien que sonríe cuando piensa en ti. Y sí… ese alguien soy yo. ♡"}
+];
+
+// Puedes cambiar este texto por tu carta personal cuando quieras.
+const letter = `Para Jaz, una niña muy especial para mí. ❤️
+
+Sé que apenas llevamos tres semanas hablando y que quizás es muy poquito tiempo para decir todo esto, pero hay algo que quiero que sepas...
+
+Me gustas muchísimo, Jaz. Y no solamente por lo bonita que eres, sino por esa manera que tienes de hacer que mis días sean un poquito más bonitos sin siquiera darte cuenta.
+
+Tal vez ya te he dicho muchas veces que me gustas y que me encantas, y puede que hasta te haya aburrido de tanto repetirlo jajaja, pero es que no quiero que se te olvide ni por un segundo lo especial que te estás volviendo para mí.
+
+No sé si te pase lo mismo que a mí, ni tampoco sé qué nos tenga preparado el futuro, pero si hay algo que sí tengo claro es que me encantaría seguir conociéndote, descubrir cada vez más de ti, compartir momentos bonitos y ser una razón más para que sonrías.
+
+No quiero apresurar nada ni que sientas que tienes que corresponderme. Simplemente quiero que disfrutes esto tanto como yo y que, si algún día me das la oportunidad, pueda demostrarte con hechos todo eso tan bonito que hoy intento expresarte con palabras.
+
+Y por favor, no me quites de tu corazoncito, que yo ya estoy guardando un lugar muy especial para ti en el mío. 🥺❤️
+
+Gracias por estas tres semanitas, Jaz. No sé qué pueda pasar mañana, pero hoy me alegra muchísimo haberte conocido.
+
+Con muchísimo cariño, alguien a quien le encantas más de lo que imaginas. ❤️`;
+
+const modal = document.getElementById("letterModal");
+const letterText = document.getElementById("letterText");
+let typingTimer;
+document.getElementById("openLetter").addEventListener("click", () => {
+  const player = document.getElementById("musicPlayer");
+  const youtube = document.getElementById("youtubeMusic");
+  if (!youtube.src || youtube.src === "about:blank") {
+    youtube.src = "https://www.youtube-nocookie.com/embed/St6d4QK8GIU?start=200&autoplay=1&rel=0";
+  }
+  player.style.display = "block";
+  modal.classList.add("show");
+  letterText.textContent = "";
+  clearInterval(typingTimer);
+  let i = 0;
+  typingTimer = setInterval(() => {
+    letterText.textContent += letter[i] || "";
+    i++;
+    if (i >= letter.length) clearInterval(typingTimer);
+  },  thirtyFive());
+});
+function thirtyFive(){ return 28; }
+function closeModal(){modal.classList.remove("show");clearInterval(typingTimer)}
+document.getElementById("closeLetter").addEventListener("click", closeModal);
+modal.addEventListener("click", e => {if(e.target===modal) closeModal()});
+document.addEventListener("keydown", e => {if(e.key==="Escape") closeModal()});
+
+const poemBox = document.getElementById("poem");
+const people = document.getElementById("people");
+const burst = document.getElementById("heartBurst");
+document.querySelectorAll(".star-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const index = Number(btn.dataset.star);
+    document.querySelectorAll(".star-btn").forEach(b => b.classList.toggle("active", b===btn));
+    const poem = poems[index];
+    poemBox.innerHTML = `<h3>${poem.title}</h3><p>${poem.text}</p>`;
+    people.classList.add("loved");
+    burst.innerHTML = "";
+    const symbols = ["♥","♡","♥","✧","♥","♡","♥"];
+    symbols.forEach((symbol,i) => {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent = symbol;
+      heart.style.setProperty("--dx", `${(i-3)*17}px`);
+      heart.style.animationDelay = `${i*65}ms`;
+      heart.style.left = `${(i-3)*4}px`;
+      burst.appendChild(heart);
+    });
+    setTimeout(() => { if(burst.childElementCount) burst.innerHTML=""; }, 2300);
+  });
+});
+</script>
+</body>
+</html>
