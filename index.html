@@ -195,11 +195,15 @@ let typingTimer;
 document.getElementById("openLetter").addEventListener("click", () => {
   const player = document.getElementById("musicPlayer");
   const youtube = document.getElementById("youtubeMusic");
-  if (!youtube.src || youtube.src === "about:blank") {
-    youtube.src = "https://www.youtube-nocookie.com/embed/St6d4QK8GIU?start=200&autoplay=1&controls=1&playsinline=1&rel=0";
-  }
+
+  // Mostrar primero el reproductor y abrir la carta dentro del mismo clic.
+  // Así el intento de autoplay queda ligado a la interacción de la persona.
   player.style.display = "block";
   modal.classList.add("show");
+
+  // Iniciar la canción desde 3:20 al abrir la carta.
+  youtube.src = "https://www.youtube-nocookie.com/embed/St6d4QK8GIU?autoplay=1&start=200&controls=1&playsinline=1&rel=0";
+
   letterText.textContent = "";
   clearInterval(typingTimer);
   let i = 0;
