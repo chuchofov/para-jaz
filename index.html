@@ -86,19 +86,19 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 @keyframes constTwinkle{to{opacity:.4;transform:scale(.72);transform-box:fill-box;transform-origin:center}}
 @media(prefers-reduced-motion:reduce){.starfield,.moon,.house,.people,.star-btn,.star-btn.active,.const-star{animation:none!important}}
 .footer{text-align:center;color:#aeb4d5;font:11px system-ui,sans-serif;margin-top:18px}
-.modal{display:none;width:100%;margin:24px auto 28px;position:relative}
-.modal.show{display:block;animation:letterCardIn .65s cubic-bezier(.2,.8,.2,1) both}
-.letter-paper{max-width:620px;width:100%;margin:0 auto;overflow:visible;background:linear-gradient(145deg,#fff8f3,#ffeaf2);color:#493849;border:1px solid #ffd7e8;border-radius:22px;padding:30px 28px;box-shadow:0 18px 65px #0005;position:relative}
+.modal{display:none;position:fixed;inset:0;z-index:1000;width:100%;height:100%;height:100dvh;padding:18px 14px max(18px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#090d20c9;backdrop-filter:blur(9px);align-items:flex-start;justify-content:center}
+.modal.show{display:flex}
+.letter-paper{max-width:620px;width:100%;margin:auto;flex-shrink:0;overflow:visible;background:linear-gradient(145deg,#fff8f3,#ffeaf2);color:#493849;border:1px solid #ffd7e8;border-radius:22px;padding:30px 28px;box-shadow:0 18px 65px #0005;position:relative;animation:letterCardIn .75s cubic-bezier(.18,.78,.22,1) both;}
 @keyframes letterCardIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 .letter-paper .tiny{font:10px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a47a91}
 .letter-paper h2{font-size:2rem;font-weight:400;margin:12px 0 18px}
 .letter-text{font-size:1.08rem;line-height:1.75;overflow-wrap:anywhere}
-.letter-paragraph{margin:0 0 1em;white-space:pre-wrap;opacity:0;animation:letterReveal .65s ease forwards;will-change:opacity,transform}
+.letter-paragraph{margin:0 0 1em;white-space:pre-wrap;opacity:0;animation:romanticReveal .9s cubic-bezier(.2,.7,.2,1) forwards;will-change:opacity,transform,filter}
 .letter-paragraph:last-child{margin-bottom:0}
-@keyframes letterReveal{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes romanticReveal{0%{opacity:0;transform:translateY(18px) scale(.985);filter:blur(5px);text-shadow:0 0 0 #e9a8c8}65%{opacity:1;filter:blur(0);text-shadow:0 0 13px #e9a8c855}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0);text-shadow:0 0 0 transparent}}
 .close{margin-top:22px;padding:10px 17px;border-radius:999px;background:#6c4c68;color:#fff}
 @media(prefers-reduced-motion:reduce){.letter-paragraph{animation:none;opacity:1;transform:none;filter:none}}
-@media(max-width:520px){.letter-paper{padding:24px 20px}.modal{margin:20px auto 24px}.wrap{padding-top:30px}.letter{padding:20px 16px}.scene-card{padding:12px}.sky{height:285px}.house{bottom:82px}.people{bottom:159px}.roofline{bottom:158px}.heart-burst{bottom:185px}.star-btn{width:65px;height:65px;font-size:32px}.poem{padding:16px 12px}.moon{right:12%;top:25px}}
+@media(max-width:520px){.letter-paper{padding:24px 20px}.modal{padding:12px 10px max(12px,env(safe-area-inset-bottom))}.wrap{padding-top:30px}.letter{padding:20px 16px}.scene-card{padding:12px}.sky{height:285px}.house{bottom:82px}.people{bottom:159px}.roofline{bottom:158px}.heart-burst{bottom:185px}.star-btn{width:65px;height:65px;font-size:32px}.poem{padding:16px 12px}.moon{right:12%;top:25px}}
 </style>
 </head>
 <body>
@@ -131,7 +131,7 @@ Gracias por estas tres semanitas, Jaz. No sé qué pueda pasar mañana, pero hoy
 
 Con muchísimo cariño, alguien a quien le encantas más de lo que imaginas. ❤️`;
 const modal=document.getElementById("letterModal"),letterText=document.getElementById("letterText");
-document.getElementById("openLetter").addEventListener("click",()=>{const video=document.getElementById("specialVideo");modal.classList.add("show");video.play().catch(()=>{});requestAnimationFrame(()=>modal.scrollIntoView({behavior:"smooth",block:"start"}));letterText.replaceChildren();letter.split("\n\n").forEach((part,index)=>{const paragraph=document.createElement("p");paragraph.className="letter-paragraph";paragraph.textContent=part;paragraph.style.animationDelay=(index*.12)+"s";letterText.appendChild(paragraph)})});
+document.getElementById("openLetter").addEventListener("click",()=>{const video=document.getElementById("specialVideo");modal.classList.add("show");modal.scrollTop=0;video.play().catch(()=>{});letterText.replaceChildren();letter.split("\n\n").forEach((part,index)=>{const paragraph=document.createElement("p");paragraph.className="letter-paragraph";paragraph.textContent=part;paragraph.style.animationDelay=(index*.12)+"s";letterText.appendChild(paragraph)})});
 function closeModal(){modal.classList.remove("show")}
 document.getElementById("closeLetter").addEventListener("click",closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 const poemBox=document.getElementById("poem"),people=document.getElementById("people"),burst=document.getElementById("heartBurst"),constellation=document.getElementById("skyConstellation"),chosenStars=new Set();
