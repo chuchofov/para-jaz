@@ -64,6 +64,29 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .poem .hint{font:12px system-ui,sans-serif;color:#c7cbe5}
 .poem h3{font-size:1.25rem;font-weight:400;color:#ffd4e8;margin:0 0 8px}
 .poem p{font-size:1.05rem;line-height:1.55;margin:0;color:#fff}
+
+/* Movimiento suave del cielo y del escenario */
+.starfield{animation:skyTwinkle 5s ease-in-out infinite alternate}
+@keyframes skyTwinkle{0%{opacity:.55;filter:brightness(.85)}100%{opacity:1;filter:brightness(1.35)}}
+.moon{animation:moonGlow 4s ease-in-out infinite alternate}
+@keyframes moonGlow{to{box-shadow:0 0 48px #ffe7a6bb,0 0 95px #ffe7a655;transform:scale(1.035)}}
+.house{animation:houseBreathe 5s ease-in-out infinite}
+@keyframes houseBreathe{50%{filter:brightness(1.12);box-shadow:0 0 34px #ffcf8c55}}
+.people{animation:peopleSway 3.6s ease-in-out infinite;transform-origin:bottom center}
+@keyframes peopleSway{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.star-btn{animation:starFloat 3.2s ease-in-out infinite;overflow:visible}
+.star-btn:nth-child(2){animation-delay:.45s}.star-btn:nth-child(3){animation-delay:.9s}
+@keyframes starFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.star-btn.active{animation:starChosen 1.5s ease-in-out infinite alternate}
+@keyframes starChosen{to{filter:brightness(1.35);transform:scale(1.08);box-shadow:0 0 32px #ffe7a688}}
+.sky-constellation{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;opacity:0;transition:opacity .8s}
+.sky-constellation.show{opacity:1}
+.sky-constellation .const-star{fill:#fff0b8;filter:drop-shadow(0 0 5px #ffe7a6);animation:constTwinkle 1.7s ease-in-out infinite alternate}
+.sky-constellation .const-heart{fill:none;stroke:#ffd5e7;stroke-width:1.1;stroke-dasharray:3 4;opacity:.65;filter:drop-shadow(0 0 5px #ff9fcb)}
+.sky-constellation text{font:italic 19px Georgia,serif;fill:#ffe1ef;text-anchor:middle;filter:drop-shadow(0 0 7px #ff9fcb)}
+@keyframes constTwinkle{to{opacity:.4;transform:scale(.72);transform-box:fill-box;transform-origin:center}}
+@media(prefers-reduced-motion:reduce){.starfield,.moon,.house,.people,.star-btn,.star-btn.active,.const-star{animation:none!important}}
+
 .footer{text-align:center;color:#aeb4d5;font:11px system-ui,sans-serif;margin-top:18px}
 .modal{position:fixed;inset:0;background:#080b1bd9;display:none;place-items:center;padding:20px;z-index:20}
 .modal.show{display:grid}
@@ -115,6 +138,7 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
       <div class="person two"><div class="head"></div><div class="body"></div></div>
     </div>
     <div class="heart-burst" id="heartBurst"></div>
+    <svg class="sky-constellation" id="skyConstellation" viewBox="0 0 600 310" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
   </div>
 
   <div class="stars">
@@ -172,7 +196,7 @@ document.getElementById("openLetter").addEventListener("click", () => {
   const player = document.getElementById("musicPlayer");
   const youtube = document.getElementById("youtubeMusic");
   if (!youtube.src || youtube.src === "about:blank") {
-    youtube.src = "https://www.youtube-nocookie.com/embed/St6d4QK8GIU?start=200&autoplay=1&rel=0";
+    youtube.src = "https://www.youtube-nocookie.com/embed/St6d4QK8GIU?start=200&autoplay=1&controls=1&playsinline=1&rel=0";
   }
   player.style.display = "block";
   modal.classList.add("show");
@@ -194,10 +218,41 @@ document.addEventListener("keydown", e => {if(e.key==="Escape") closeModal()});
 const poemBox = document.getElementById("poem");
 const people = document.getElementById("people");
 const burst = document.getElementById("heartBurst");
+const constellation = document.getElementById("skyConstellation");
+const chosenStars = new Set();
+
+function revealConstellation(){
+  const points = [];
+  // Estrellas distribuidas sobre el contorno de un corazón.
+  for(let i=0;i<42;i++){
+    const t = Math.PI * 2 * i / 42;
+    const x = 16 * Math.pow(Math.sin(t),3);
+    const y = 13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+    points.push({x:300+x*8.2,y:142-y*7.1});
+  }
+  constellation.innerHTML = '<path class="const-heart" d="M300 70 C250 25 185 78 300 205 C415 78 350 25 300 70"/>' +
+    points.map((p,i)=>'<circle class="const-star" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(i%4===0?3.1:2)+'" style="animation-delay:'+(i%9)*.13+'s"/>').join('') +
+    '<text x="300" y="151">Me gustas</text>';
+  constellation.classList.add("show");
+  poemBox.innerHTML = '<h3>Un mensaje entre estrellas ❤️</h3><p>Las tres estrellas tenían algo que decirte… me gustas, Jaz. Muchísimo. ♡</p>';
+  people.classList.add("loved");
+  burst.innerHTML = "";
+  ["♥","♡","✧","♥","♡","♥","✧","♡"].forEach((symbol,i)=>{
+    const heart=document.createElement("span");
+    heart.className="heart";heart.textContent=symbol;
+    heart.style.setProperty("--dx",((i-3.5)*23)+"px");
+    heart.style.animationDelay=(i*75)+"ms";
+    heart.style.left=((i-3.5)*4)+"px";
+    burst.appendChild(heart);
+  });
+}
 document.querySelectorAll(".star-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     const index = Number(btn.dataset.star);
-    document.querySelectorAll(".star-btn").forEach(b => b.classList.toggle("active", b===btn));
+    if(chosenStars.has(index)) return;
+    chosenStars.add(index);
+    btn.classList.add("active");
+    btn.setAttribute("aria-pressed","true");
     const poem = poems[index];
     poemBox.innerHTML = `<h3>${poem.title}</h3><p>${poem.text}</p>`;
     people.classList.add("loved");
@@ -213,6 +268,7 @@ document.querySelectorAll(".star-btn").forEach(btn => {
       burst.appendChild(heart);
     });
     setTimeout(() => { if(burst.childElementCount) burst.innerHTML=""; }, 2300);
+    if(chosenStars.size===3) revealConstellation();
   });
 });
 </script>
