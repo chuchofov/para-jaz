@@ -155,9 +155,45 @@ Gracias por estas tres semanitas, Jaz. No sé qué pueda pasar mañana, pero hoy
 
 Con muchísimo cariño, alguien a quien le encantas más de lo que imaginas. ❤️`;
 const modal=document.getElementById("letterModal"),letterText=document.getElementById("letterText");
-let revealTimer;document.getElementById("openLetter").addEventListener("click",()=>{const video=document.getElementById("specialVideo");clearTimeout(revealTimer);modal.classList.remove("revealed","opening");modal.classList.add("show");modal.scrollTop=0;letterText.replaceChildren();letter.split("\n\n").forEach((part,index)=>{const paragraph=document.createElement("p");paragraph.className="letter-paragraph";paragraph.textContent=part;paragraph.style.animationDelay=(index*.24)+"s";letterText.appendChild(paragraph)});video.play().catch(()=>{});void modal.offsetWidth;modal.classList.add("opening");revealTimer=setTimeout(()=>{modal.classList.remove("opening");modal.classList.add("revealed");modal.scrollTop=0},2200)});
-function closeModal(){clearTimeout(revealTimer);modal.classList.remove("show","opening","revealed")}
-document.getElementById("closeLetter").addEventListener("click",closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+let revealTimer;
+
+document.getElementById("openLetter").addEventListener("click", function () {
+    const video = document.getElementById("specialVideo");
+
+    clearTimeout(revealTimer);
+    modal.classList.remove("revealed", "opening");
+    modal.classList.add("show");
+    modal.scrollTop = 0;
+
+    letterText.replaceChildren();
+
+    const paragraphs = letter.split(/\n\n+/);
+
+    paragraphs.forEach(function (part, index) {
+        const paragraph = document.createElement("p");
+        paragraph.className = "letter-paragraph";
+        paragraph.textContent = part;
+        paragraph.style.animationDelay = (index * 0.24) + "s";
+        letterText.appendChild(paragraph);
+    });
+
+    video.play().catch(function () {});
+    void modal.offsetWidth;
+    modal.classList.add("opening");
+
+    revealTimer = setTimeout(function () {
+        modal.classList.remove("opening");
+        modal.classList.add("revealed");
+        modal.scrollTop = 0;
+    }, 2200);
+});
+
+function closeModal() {
+    clearTimeout(revealTimer);
+    modal.classList.remove("show", "opening", "revealed");
+}
+
+document.getElementById("closeLetter").addEventListener("click", closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 const poemBox=document.getElementById("poem"),people=document.getElementById("people"),burst=document.getElementById("heartBurst"),constellation=document.getElementById("skyConstellation"),chosenStars=new Set();
 function revealConstellation(){const points=[];for(let i=0;i<42;i++){const t=Math.PI*2*i/42,x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);points.push({x:300+x*8.2,y:142-y*7.1})}constellation.innerHTML='<path class="const-heart" d="M300 70 C250 25 185 78 300 205 C415 78 350 25 300 70"/>'+points.map((p,i)=>'<circle class="const-star" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(i%4===0?3.1:2)+'" style="animation-delay:'+(i%9)*.13+'s"/>').join('')+'<text x="300" y="151">Me gustas</text>';constellation.classList.add("show");poemBox.innerHTML='<h3>Un mensaje entre estrellas ❤️</h3><p>Las tres estrellas tenían algo que decirte… me gustas, Jaz. Muchísimo. ♡</p>';people.classList.add("loved");burst.innerHTML="";["♥","♡","✧","♥","♡","♥","✧","♡"].forEach((symbol,i)=>{const heart=document.createElement("span");heart.className="heart";heart.textContent=symbol;heart.style.setProperty("--dx",((i-3.5)*23)+"px");heart.style.animationDelay=(i*75)+"ms";heart.style.left=((i-3.5)*4)+"px";burst.appendChild(heart)})}
 document.querySelectorAll(".star-btn").forEach(btn=>btn.addEventListener("click",()=>{const index=Number(btn.dataset.star);if(chosenStars.has(index))return;chosenStars.add(index);btn.classList.add("active");btn.setAttribute("aria-pressed","true");const poem=poems[index];poemBox.innerHTML='<h3>'+poem.title+'</h3><p>'+poem.text+'</p>';people.classList.add("loved");burst.innerHTML="";["♥","♡","♥","✧","♥","♡","♥"].forEach((symbol,i)=>{const heart=document.createElement("span");heart.className="heart";heart.textContent=symbol;heart.style.setProperty("--dx",(i-3)*17+"px");heart.style.animationDelay=i*65+"ms";heart.style.left=(i-3)*4+"px";burst.appendChild(heart)});setTimeout(()=>{if(burst.childElementCount)burst.innerHTML=""},2300);if(chosenStars.size===3)revealConstellation()}));
