@@ -86,9 +86,10 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 @keyframes constTwinkle{to{opacity:.4;transform:scale(.72);transform-box:fill-box;transform-origin:center}}
 @media(prefers-reduced-motion:reduce){.starfield,.moon,.house,.people,.star-btn,.star-btn.active,.const-star{animation:none!important}}
 .footer{text-align:center;color:#aeb4d5;font:11px system-ui,sans-serif;margin-top:18px}
-.modal{position:fixed;inset:0;background:#080b1bd9;display:none;align-items:flex-start;justify-content:center;padding:12px;z-index:20;overflow:hidden}
-.modal.show{display:flex}
-.letter-paper{max-width:520px;width:100%;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto 0;overflow-y:scroll;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:linear-gradient(145deg,#fff8f3,#ffeaf2);color:#493849;border-radius:20px;padding:30px 28px;box-shadow:0 25px 90px #0008;position:relative;flex:0 1 auto;min-height:0}
+.modal{display:none;width:100%;margin:24px auto 28px;position:relative}
+.modal.show{display:block;animation:letterCardIn .65s cubic-bezier(.2,.8,.2,1) both}
+.letter-paper{max-width:620px;width:100%;margin:0 auto;overflow:visible;background:linear-gradient(145deg,#fff8f3,#ffeaf2);color:#493849;border:1px solid #ffd7e8;border-radius:22px;padding:30px 28px;box-shadow:0 18px 65px #0005;position:relative}
+@keyframes letterCardIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 .letter-paper .tiny{font:10px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a47a91}
 .letter-paper h2{font-size:2rem;font-weight:400;margin:12px 0 18px}
 .letter-text{font-size:1.08rem;line-height:1.75;overflow-wrap:anywhere}
@@ -97,19 +98,19 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 @keyframes letterReveal{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 .close{margin-top:22px;padding:10px 17px;border-radius:999px;background:#6c4c68;color:#fff}
 @media(prefers-reduced-motion:reduce){.letter-paragraph{animation:none;opacity:1;transform:none;filter:none}}
-@media(max-width:520px){.wrap{padding-top:30px}.letter{padding:20px 16px}.scene-card{padding:12px}.sky{height:285px}.house{bottom:82px}.people{bottom:159px}.roofline{bottom:158px}.heart-burst{bottom:185px}.star-btn{width:65px;height:65px;font-size:32px}.poem{padding:16px 12px}.moon{right:12%;top:25px}.letter-paper{padding:24px 20px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);width:100%;overflow-y:scroll}.modal{padding:12px 10px}}
+@media(max-width:520px){.letter-paper{padding:24px 20px}.modal{margin:20px auto 24px}.wrap{padding-top:30px}.letter{padding:20px 16px}.scene-card{padding:12px}.sky{height:285px}.house{bottom:82px}.people{bottom:159px}.roofline{bottom:158px}.heart-burst{bottom:185px}.star-btn{width:65px;height:65px;font-size:32px}.poem{padding:16px 12px}.moon{right:12%;top:25px}}
 </style>
 </head>
 <body>
 <main class="wrap">
 <header><div class="eyebrow">un pequeño detalle hecho con cariño</div><h1>Un universo para ti ✦</h1><p class="subtitle">Hay cosas bonitas que merecen su propio cielo.</p></header>
 <section class="letter card"><h2>Antes de mirar las estrellas…</h2><p>Hay algo que quiero decirte. Preparé esta pequeña sorpresa pensando en ti.</p><button class="open-letter" id="openLetter">♡ Abrir mi carta</button><p class="music-note">La música comenzará cuando empieces a leer tu carta. ♡</p></section>
+<div class="modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle"><div class="letter-paper"><div class="tiny">para alguien muy especial</div><h2 id="letterTitle">Para Jaz ♡</h2><div class="letter-text" id="letterText"></div><button class="close" id="closeLetter">Cerrar con cariño</button></div></div>
 <section class="video-card card" aria-label="Video para Jaz"><div class="scene-heading"><h2>Un video para ti ♡</h2><p>Porque también quería compartirte este pequeño momento.</p></div><video id="specialVideo" class="special-video" controls playsinline preload="metadata"><source src="ssstik.io_1796939139491.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></section>
 <section class="scene-card card"><div class="scene-heading"><h2>Nuestro pequeño rincón</h2><p>Elige una estrella y descubre lo que guarda para ti.</p></div><div class="sky" aria-label="Una casita en una colina bajo un cielo estrellado"><div class="starfield"></div><div class="moon"></div><div class="hill"></div><div class="house"><div class="roof"></div><div class="window"></div><div class="door"></div></div><div class="roofline"></div><div class="people" id="people"><div class="person"><div class="head"></div><div class="body"></div></div><div class="person two"><div class="head"></div><div class="body"></div></div></div><div class="heart-burst" id="heartBurst"></div><svg class="sky-constellation" id="skyConstellation" viewBox="0 0 600 310" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
 <div class="stars"><button class="star-btn" data-star="0" aria-label="Primera estrella">✦<small>Estrella 1</small></button><button class="star-btn" data-star="1" aria-label="Segunda estrella">✦<small>Estrella 2</small></button><button class="star-btn" data-star="2" aria-label="Tercera estrella">✦<small>Estrella 3</small></button></div><div class="poem card" aria-live="polite" id="poem"><div class="hint">Toca una de las tres estrellas ✨</div></div></section>
 <p class="footer">Hecho especialmente para sacarte una sonrisa. ♡</p>
 </main>
-<div class="modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle"><div class="letter-paper"><div class="tiny">para alguien muy especial</div><h2 id="letterTitle">Para Jaz ♡</h2><div class="letter-text" id="letterText"></div><button class="close" id="closeLetter">Cerrar con cariño</button></div></div>
 <script>
 const poems=[{title:"Primera estrella",text:"Si pudiera pedir un deseo, sería que nunca te falten motivos para sonreír. Porque tu sonrisa tiene algo que hace más bonito cualquier día."},{title:"Segunda estrella",text:"No sé qué tenga preparado el destino, pero me gusta coincidir contigo. A veces, las personas más especiales llegan sin hacer ruido."},{title:"Tercera estrella",text:"Si alguna noche miras al cielo, recuerda que en algún lugar hay alguien que sonríe cuando piensa en ti. Y sí… ese alguien soy yo. ♡"}];
 const letter=`Para Jaz, una niña muy especial para mí. ❤️
@@ -130,7 +131,7 @@ Gracias por estas tres semanitas, Jaz. No sé qué pueda pasar mañana, pero hoy
 
 Con muchísimo cariño, alguien a quien le encantas más de lo que imaginas. ❤️`;
 const modal=document.getElementById("letterModal"),letterText=document.getElementById("letterText");
-document.getElementById("openLetter").addEventListener("click",()=>{const video=document.getElementById("specialVideo");modal.classList.add("show");modal.scrollTop=0;video.play().catch(()=>{});letterText.replaceChildren();letter.split("\n\n").forEach((part,index)=>{const paragraph=document.createElement("p");paragraph.className="letter-paragraph";paragraph.textContent=part;paragraph.style.animationDelay=(index*.12)+"s";letterText.appendChild(paragraph)})});
+document.getElementById("openLetter").addEventListener("click",()=>{const video=document.getElementById("specialVideo");modal.classList.add("show");video.play().catch(()=>{});requestAnimationFrame(()=>modal.scrollIntoView({behavior:"smooth",block:"start"}));letterText.replaceChildren();letter.split("\n\n").forEach((part,index)=>{const paragraph=document.createElement("p");paragraph.className="letter-paragraph";paragraph.textContent=part;paragraph.style.animationDelay=(index*.12)+"s";letterText.appendChild(paragraph)})});
 function closeModal(){modal.classList.remove("show")}
 document.getElementById("closeLetter").addEventListener("click",closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 const poemBox=document.getElementById("poem"),people=document.getElementById("people"),burst=document.getElementById("heartBurst"),constellation=document.getElementById("skyConstellation"),chosenStars=new Set();
