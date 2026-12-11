@@ -127,7 +127,9 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 @media(max-width:520px){.letter-paper{padding:24px 20px}.modal{padding:12px 10px max(12px,env(safe-area-inset-bottom))}.wrap{padding-top:30px}.letter{padding:20px 16px}.scene-card{padding:12px}.sky{height:285px}.house{bottom:82px}.people{bottom:159px}.roofline{bottom:158px}.heart-burst{bottom:185px}.star-btn{width:65px;height:65px;font-size:32px}.poem{padding:16px 12px}.moon{right:12%;top:25px}}
 
 /* Seccion para seguir conociendonos */
-.discover{max-width:780px;margin:24px auto 0;padding:24px 22px;text-align:center}
+.discover{display:none;max-width:780px;margin:24px auto 0;padding:24px 22px;text-align:center;opacity:0;transform:translateY(18px)}
+.discover.show{display:block;animation:discoverReveal .9s ease forwards}
+@keyframes discoverReveal{to{opacity:1;transform:translateY(0)}}
 .discover h2{font-size:clamp(1.45rem,4vw,1.9rem);font-weight:400;color:var(--soft);margin:0 0 8px}
 .discover-intro{font:13px/1.65 system-ui,sans-serif;color:#d4d7ec;max-width:520px;margin:0 auto 20px}
 .discover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -152,7 +154,7 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 <section class="scene-card card"><div class="scene-heading"><h2>Nuestro pequeño rincón</h2><p>Elige una estrella y descubre lo que guarda para ti.</p></div><div class="sky" aria-label="Una casita en una colina bajo un cielo estrellado"><div class="starfield"></div><div class="moon"></div><div class="hill"></div><div class="house"><div class="roof"></div><div class="window"></div><div class="door"></div></div><div class="roofline"></div><div class="people" id="people"><div class="person"><div class="head"></div><div class="body"></div></div><div class="person two"><div class="head"></div><div class="body"></div></div></div><div class="heart-burst" id="heartBurst"></div><svg class="sky-constellation" id="skyConstellation" viewBox="0 0 600 310" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
 <div class="stars"><button class="star-btn" data-star="0" aria-label="Primera estrella">✦<small>Estrella 1</small></button><button class="star-btn" data-star="1" aria-label="Segunda estrella">✦<small>Estrella 2</small></button><button class="star-btn" data-star="2" aria-label="Tercera estrella">✦<small>Estrella 3</small></button></div><div class="poem card" aria-live="polite" id="poem"><div class="hint">Toca una de las tres estrellas ✨</div></div></section>
 
-<section class="discover card" aria-labelledby="discoverTitle">
+<section class="discover card" id="discoverSection" aria-labelledby="discoverTitle" aria-hidden="true">
   <h2 id="discoverTitle">Todavía me quedan muchas cosas por descubrir de ti ♡</h2>
   <p class="discover-intro">No quiero adelantar el tiempo; me gusta conocerte poquito a poquito. Así que aquí van tres curiosidades que me encantaría descubrir de ti.</p>
   <div class="discover-grid">
@@ -241,7 +243,15 @@ function closeModal() {
 document.getElementById("closeLetter").addEventListener("click", closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 const poemBox=document.getElementById("poem"),people=document.getElementById("people"),burst=document.getElementById("heartBurst"),constellation=document.getElementById("skyConstellation"),chosenStars=new Set();
 function revealConstellation(){const points=[];for(let i=0;i<42;i++){const t=Math.PI*2*i/42,x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);points.push({x:300+x*8.2,y:142-y*7.1})}constellation.innerHTML='<path class="const-heart" d="M300 70 C250 25 185 78 300 205 C415 78 350 25 300 70"/>'+points.map((p,i)=>'<circle class="const-star" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(i%4===0?3.1:2)+'" style="animation-delay:'+(i%9)*.13+'s"/>').join('')+'<text x="300" y="151">Me gustas</text>';constellation.classList.add("show");poemBox.innerHTML='<h3>Un mensaje entre estrellas ❤️</h3><p>Las tres estrellas tenían algo que decirte… me gustas, Jaz. Muchísimo. ♡</p>';people.classList.add("loved");burst.innerHTML="";["♥","♡","✧","♥","♡","♥","✧","♡"].forEach((symbol,i)=>{const heart=document.createElement("span");heart.className="heart";heart.textContent=symbol;heart.style.setProperty("--dx",((i-3.5)*23)+"px");heart.style.animationDelay=(i*75)+"ms";heart.style.left=((i-3.5)*4)+"px";burst.appendChild(heart)})}
-document.querySelectorAll(".star-btn").forEach(btn=>btn.addEventListener("click",()=>{const index=Number(btn.dataset.star);if(chosenStars.has(index))return;chosenStars.add(index);btn.classList.add("active");btn.setAttribute("aria-pressed","true");const poem=poems[index];poemBox.innerHTML='<h3>'+poem.title+'</h3><p>'+poem.text+'</p>';people.classList.add("loved");burst.innerHTML="";["♥","♡","♥","✧","♥","♡","♥"].forEach((symbol,i)=>{const heart=document.createElement("span");heart.className="heart";heart.textContent=symbol;heart.style.setProperty("--dx",(i-3)*17+"px");heart.style.animationDelay=i*65+"ms";heart.style.left=(i-3)*4+"px";burst.appendChild(heart)});setTimeout(()=>{if(burst.childElementCount)burst.innerHTML=""},2300);if(chosenStars.size===3)revealConstellation()}));
+function revealDiscoverSection(){
+  const discoverSection=document.getElementById("discoverSection");
+  discoverSection.classList.add("show");
+  discoverSection.setAttribute("aria-hidden","false");
+  setTimeout(function(){
+    discoverSection.scrollIntoView({behavior:"smooth",block:"start"});
+  },650);
+}
+document.querySelectorAll(".star-btn").forEach(btn=>btn.addEventListener("click",()=>{const index=Number(btn.dataset.star);if(chosenStars.has(index))return;chosenStars.add(index);btn.classList.add("active");btn.setAttribute("aria-pressed","true");const poem=poems[index];poemBox.innerHTML='<h3>'+poem.title+'</h3><p>'+poem.text+'</p>';people.classList.add("loved");burst.innerHTML="";["♥","♡","♥","✧","♥","♡","♥"].forEach((symbol,i)=>{const heart=document.createElement("span");heart.className="heart";heart.textContent=symbol;heart.style.setProperty("--dx",(i-3)*17+"px");heart.style.animationDelay=i*65+"ms";heart.style.left=(i-3)*4+"px";burst.appendChild(heart)});setTimeout(()=>{if(burst.childElementCount)burst.innerHTML=""},2300);if(chosenStars.size===3){revealConstellation();revealDiscoverSection()}}));
 
 document.querySelectorAll(".discover-item").forEach(function(item){
   item.addEventListener("click",function(){
