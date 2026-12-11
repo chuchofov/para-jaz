@@ -9,7 +9,8 @@
 <style>
 :root{--night:#10152c;--pink:#ff9fcb;--soft:#ffd9eb;--gold:#ffe7a6;--ink:#27304d}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#fff;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 0%,#30345f 0,#171d3a 43%,#0c1024 100%);overflow-x:hidden}\nbody.modal-open{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+body{margin:0;min-height:100vh;color:#fff;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 0%,#30345f 0,#171d3a 43%,#0c1024 100%);overflow-x:hidden}
+body.modal-open{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 8% 18%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 42%,#fff 99%,transparent),radial-gradient(1px 1px at 22% 58%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 62% 33%,#fff 99%,transparent),radial-gradient(1px 1px at 43% 8%,#fff 99%,transparent),radial-gradient(1px 1px at 95% 75%,#fff 99%,transparent);background-size:360px 300px}
 .wrap{width:min(100% - 32px,900px);margin:auto;padding:44px 0 54px;position:relative}
 header{text-align:center;margin-bottom:28px}
@@ -124,6 +125,22 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .close{margin-top:22px;padding:10px 17px;border-radius:999px;background:#6c4c68;color:#fff}
 @media(prefers-reduced-motion:reduce){.letter-paragraph{animation:none;opacity:1;transform:none;filter:none}}
 @media(max-width:520px){.letter-paper{padding:24px 20px}.modal{padding:12px 10px max(12px,env(safe-area-inset-bottom))}.wrap{padding-top:30px}.letter{padding:20px 16px}.scene-card{padding:12px}.sky{height:285px}.house{bottom:82px}.people{bottom:159px}.roofline{bottom:158px}.heart-burst{bottom:185px}.star-btn{width:65px;height:65px;font-size:32px}.poem{padding:16px 12px}.moon{right:12%;top:25px}}
+
+/* Seccion para seguir conociendonos */
+.discover{max-width:780px;margin:24px auto 0;padding:24px 22px;text-align:center}
+.discover h2{font-size:clamp(1.45rem,4vw,1.9rem);font-weight:400;color:var(--soft);margin:0 0 8px}
+.discover-intro{font:13px/1.65 system-ui,sans-serif;color:#d4d7ec;max-width:520px;margin:0 auto 20px}
+.discover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.discover-item{min-width:0;text-align:left;padding:17px 15px;border:1px solid #ffffff20;border-radius:17px;background:#ffffff0b;color:#fff;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.discover-item:hover,.discover-item[aria-expanded="true"]{background:#ff9fcb18;border-color:#ffb8d5aa}
+.discover-item .number{display:block;font:10px system-ui,sans-serif;letter-spacing:.16em;color:var(--gold);margin-bottom:10px}
+.discover-item strong{display:block;font:17px/1.3 Georgia,serif;font-weight:400;color:#ffe0ed;margin-bottom:7px}
+.discover-item .prompt{display:block;font:12px/1.55 system-ui,sans-serif;color:#cdd1e8}
+.discover-item .answer{display:none;margin-top:12px;padding-top:11px;border-top:1px solid #ffffff20;font:12px/1.6 system-ui,sans-serif;color:#fff0c9}
+.discover-item[aria-expanded="true"] .answer{display:block}
+.discover-note{margin:19px auto 0;padding:16px 18px;border-radius:16px;background:#ff9fcb12;border:1px solid #ffb8d52b;color:#ffe5ef;font:14px/1.7 Georgia,serif;max-width:620px}
+@media(max-width:620px){.discover{padding:21px 15px}.discover-grid{grid-template-columns:1fr;gap:9px}.discover-item{padding:15px}.discover-item strong{font-size:16px}}
+
 </style>
 </head>
 <body>
@@ -134,6 +151,33 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 <section class="video-card card" aria-label="Video para Jaz"><div class="scene-heading"><h2>Un video para ti ♡</h2><p>Porque también quería compartirte este pequeño momento.</p></div><video id="specialVideo" class="special-video" controls playsinline preload="metadata"><source src="ssstik.io_1796939139491.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></section>
 <section class="scene-card card"><div class="scene-heading"><h2>Nuestro pequeño rincón</h2><p>Elige una estrella y descubre lo que guarda para ti.</p></div><div class="sky" aria-label="Una casita en una colina bajo un cielo estrellado"><div class="starfield"></div><div class="moon"></div><div class="hill"></div><div class="house"><div class="roof"></div><div class="window"></div><div class="door"></div></div><div class="roofline"></div><div class="people" id="people"><div class="person"><div class="head"></div><div class="body"></div></div><div class="person two"><div class="head"></div><div class="body"></div></div></div><div class="heart-burst" id="heartBurst"></div><svg class="sky-constellation" id="skyConstellation" viewBox="0 0 600 310" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
 <div class="stars"><button class="star-btn" data-star="0" aria-label="Primera estrella">✦<small>Estrella 1</small></button><button class="star-btn" data-star="1" aria-label="Segunda estrella">✦<small>Estrella 2</small></button><button class="star-btn" data-star="2" aria-label="Tercera estrella">✦<small>Estrella 3</small></button></div><div class="poem card" aria-live="polite" id="poem"><div class="hint">Toca una de las tres estrellas ✨</div></div></section>
+
+<section class="discover card" aria-labelledby="discoverTitle">
+  <h2 id="discoverTitle">Todavía me quedan muchas cosas por descubrir de ti ♡</h2>
+  <p class="discover-intro">No quiero adelantar el tiempo; me gusta conocerte poquito a poquito. Así que aquí van tres curiosidades que me encantaría descubrir de ti.</p>
+  <div class="discover-grid">
+    <button class="discover-item" type="button" aria-expanded="false">
+      <span class="number">01 · UNA CANCIÓN</span>
+      <strong>Tu canción favorita</strong>
+      <span class="prompt">Esa que podrías escuchar mil veces y no cansarte.</span>
+      <span class="answer">Quiero conocerla… quizá algún día se convierta también en una de mis favoritas.</span>
+    </button>
+    <button class="discover-item" type="button" aria-expanded="false">
+      <span class="number">02 · UN LUGAR</span>
+      <strong>Ese lugar especial</strong>
+      <span class="prompt">El sitio que siempre has querido conocer, aunque sea solo por imaginarlo.</span>
+      <span class="answer">Me gustaría escuchar por qué lo elegiste y qué es lo que tanto te llama de ese lugar.</span>
+    </button>
+    <button class="discover-item" type="button" aria-expanded="false">
+      <span class="number">03 · TUS PEQUEÑAS COSAS</span>
+      <strong>Lo que te hace feliz</strong>
+      <span class="prompt">Tus gustos, tus ocurrencias y esas cositas que te sacan una sonrisa.</span>
+      <span class="answer">Porque hasta los detalles más pequeños ayudan a conocer lo bonito que hay en alguien.</span>
+    </button>
+  </div>
+  <p class="discover-note">Por ahora no necesito saber qué pasará después. Me basta con seguir conociéndote, hacerte sonreír y demostrarte con calma que me gustas. Sin prisas y sin presión. ❤️</p>
+</section>
+
 <p class="footer">Hecho especialmente para sacarte una sonrisa. ♡</p>
 </main>
 <script>
@@ -198,6 +242,17 @@ document.getElementById("closeLetter").addEventListener("click", closeModal);mod
 const poemBox=document.getElementById("poem"),people=document.getElementById("people"),burst=document.getElementById("heartBurst"),constellation=document.getElementById("skyConstellation"),chosenStars=new Set();
 function revealConstellation(){const points=[];for(let i=0;i<42;i++){const t=Math.PI*2*i/42,x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);points.push({x:300+x*8.2,y:142-y*7.1})}constellation.innerHTML='<path class="const-heart" d="M300 70 C250 25 185 78 300 205 C415 78 350 25 300 70"/>'+points.map((p,i)=>'<circle class="const-star" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(i%4===0?3.1:2)+'" style="animation-delay:'+(i%9)*.13+'s"/>').join('')+'<text x="300" y="151">Me gustas</text>';constellation.classList.add("show");poemBox.innerHTML='<h3>Un mensaje entre estrellas ❤️</h3><p>Las tres estrellas tenían algo que decirte… me gustas, Jaz. Muchísimo. ♡</p>';people.classList.add("loved");burst.innerHTML="";["♥","♡","✧","♥","♡","♥","✧","♡"].forEach((symbol,i)=>{const heart=document.createElement("span");heart.className="heart";heart.textContent=symbol;heart.style.setProperty("--dx",((i-3.5)*23)+"px");heart.style.animationDelay=(i*75)+"ms";heart.style.left=((i-3.5)*4)+"px";burst.appendChild(heart)})}
 document.querySelectorAll(".star-btn").forEach(btn=>btn.addEventListener("click",()=>{const index=Number(btn.dataset.star);if(chosenStars.has(index))return;chosenStars.add(index);btn.classList.add("active");btn.setAttribute("aria-pressed","true");const poem=poems[index];poemBox.innerHTML='<h3>'+poem.title+'</h3><p>'+poem.text+'</p>';people.classList.add("loved");burst.innerHTML="";["♥","♡","♥","✧","♥","♡","♥"].forEach((symbol,i)=>{const heart=document.createElement("span");heart.className="heart";heart.textContent=symbol;heart.style.setProperty("--dx",(i-3)*17+"px");heart.style.animationDelay=i*65+"ms";heart.style.left=(i-3)*4+"px";burst.appendChild(heart)});setTimeout(()=>{if(burst.childElementCount)burst.innerHTML=""},2300);if(chosenStars.size===3)revealConstellation()}));
+
+document.querySelectorAll(".discover-item").forEach(function(item){
+  item.addEventListener("click",function(){
+    const willOpen=item.getAttribute("aria-expanded")!=="true";
+    document.querySelectorAll(".discover-item").forEach(function(other){
+      other.setAttribute("aria-expanded","false");
+    });
+    item.setAttribute("aria-expanded",String(willOpen));
+  });
+});
+
 </script>
 </body>
 </html>
