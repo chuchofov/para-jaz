@@ -1,268 +1,81 @@
-<!DOCTYPE html>
-<!-- Deploy trigger: harmless comment. -->
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10152c">
-<title>Para Jaz ❤️</title>
-<style>
-:root{--night:#10152c;--pink:#ff9fcb;--soft:#ffd9eb;--gold:#ffe7a6;--ink:#27304d}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#fff;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 0%,#30345f 0,#171d3a 43%,#0c1024 100%);overflow-x:hidden}
-body.modal-open{position:fixed;left:0;right:0;width:100%;overflow:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 8% 18%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 42%,#fff 99%,transparent),radial-gradient(1px 1px at 22% 58%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 62% 33%,#fff 99%,transparent),radial-gradient(1px 1px at 43% 8%,#fff 99%,transparent),radial-gradient(1px 1px at 95% 75%,#fff 99%,transparent);background-size:360px 300px}
-.wrap{width:min(100% - 32px,900px);margin:auto;padding:44px 0 54px;position:relative}
-header{text-align:center;margin-bottom:28px}
-.eyebrow{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#c5c9ed}
-h1{font-size:clamp(2.1rem,7vw,4.2rem);font-weight:400;line-height:1.05;margin:13px 0 10px;text-shadow:0 0 30px #ff9fcb55}
-.subtitle{font:14px system-ui,sans-serif;color:#d4d7ec;margin:0}
-.card{background:#ffffff0d;border:1px solid #ffffff20;border-radius:24px;backdrop-filter:blur(12px);box-shadow:0 20px 70px #0003}
-.letter{padding:22px 24px;margin:0 auto 24px;max-width:680px;text-align:center}
-.letter h2{font-weight:400;font-size:1.55rem;margin:0 0 8px;color:var(--soft)}
-.letter p{font:14px/1.65 system-ui,sans-serif;color:#e1e3f3;margin:0 auto 16px;max-width:520px}
-button{font:600 13px system-ui,sans-serif;cursor:pointer;border:0;transition:transform .2s,filter .2s}
-button:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.open-letter{border-radius:999px;padding:12px 20px;color:#42243a;background:linear-gradient(135deg,#ffe3ef,#ff9fcb);box-shadow:0 7px 24px #ff9fcb35}
-.music{padding:20px 22px;margin:0 auto 24px;max-width:680px;text-align:center}
-.music h2{font-weight:400;font-size:1.4rem;margin:0 0 8px;color:var(--soft)}
-.music p{font:13px/1.5 system-ui,sans-serif;color:#d4d7ec;margin:0 auto 12px}
-.music-player{max-width:420px;margin:0 auto;overflow:hidden;border-radius:14px;background:#090d20;display:none}
-.music-player iframe{display:block;border:0;min-height:200px}
-.music .music-note{font-size:11px;color:#bfc4e0;margin:10px 0 0}
-.scene-card{padding:16px 16px 20px;overflow:hidden}
-.video-card{padding:18px 18px 20px;margin:0 auto 24px;max-width:680px;overflow:hidden}.special-video{display:block;width:100%;max-height:520px;object-fit:contain;background:#080b1b;border-radius:16px}
-.scene-heading{text-align:center;margin:2px 0 10px}
-.scene-heading h2{font-weight:400;font-size:1.55rem;margin:0 0 5px}
-.scene-heading p{font:12px system-ui,sans-serif;color:#c9cce4;margin:0}
-.sky{height:310px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#171d3d 0%,#24274a 60%,#33345b 100%)}
-.moon{position:absolute;width:54px;height:54px;border-radius:50%;background:#fff0c7;right:13%;top:30px;box-shadow:0 0 35px #ffe7a688,0 0 80px #ffe7a633}
-.moon:after{content:"";position:absolute;width:48px;height:48px;border-radius:50%;background:#202344;left:14px;top:-7px}
-.starfield{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 10% 20%,#fff 98%,transparent),radial-gradient(1px 1px at 25% 40%,#ffe8b2 98%,transparent),radial-gradient(2px 2px at 42% 16%,#fff 98%,transparent),radial-gradient(1px 1px at 65% 28%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 85% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 92% 48%,#fff 98%,transparent),radial-gradient(1px 1px at 55% 52%,#fff 98%,transparent);opacity:.85}
-.hill{position:absolute;width:130%;height:190px;left:-15%;bottom:-75px;border-radius:50% 50% 0 0;background:linear-gradient(145deg,#3d705f,#1d4c4a 70%);transform:rotate(-5deg)}
-.hill:after{content:"";position:absolute;inset:24px 0 0;border-radius:50% 50% 0 0;background:linear-gradient(90deg,#254e4c,#2d6255)}
-.house{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);width:116px;height:80px;background:#e5bda2;border:3px solid #8d6b70;border-radius:5px 5px 2px 2px;z-index:2;box-shadow:0 0 25px #ffcf8c35}
-.roof{position:absolute;left:-13px;top:-37px;width:136px;height:50px;background:#6d526c;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 3px 1px #30243d)}
-.window{position:absolute;width:25px;height:32px;left:43px;top:22px;background:#ffe7a6;border:3px solid #9b7075;box-shadow:0 0 19px #ffe7a688}
-.window:before,.window:after{content:"";position:absolute;background:#9b7075}
-.window:before{width:3px;height:100%;left:8px}.window:after{height:3px;width:100%;top:12px}
-.door{position:absolute;width:19px;height:36px;bottom:0;right:9px;background:#8a5965;border-radius:9px 9px 0 0}
-.roofline{position:absolute;z-index:3;bottom:168px;left:50%;width:150px;height:3px;transform:translateX(-50%);background:#9a7a86;border-radius:50%}
-.people{position:absolute;z-index:4;bottom:169px;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:5px;transition:gap .45s}
-.person{width:20px;height:28px;position:relative;transition:transform .45s}
-.person .head{position:absolute;width:15px;height:15px;border-radius:50%;top:0;left:2px;background:#f1c6ae;box-shadow:inset -2px -1px #d69d91}
-.person .body{position:absolute;bottom:0;left:0;width:20px;height:17px;border-radius:9px 9px 4px 4px;background:#a9b6db}
-.person.two .body{background:#e89dbb}
-.people.loved{gap:1px}.people.loved .person:first-child{transform:translateX(2px)}.people.loved .person:last-child{transform:translateX(-2px)}
-.heart-burst{position:absolute;z-index:6;left:50%;bottom:195px;pointer-events:none}
-.heart{position:absolute;color:#ff9fc9;font:20px system-ui,sans-serif;animation:floatHeart 1.65s ease-out forwards;text-shadow:0 0 12px #ff8fbd}
-@keyframes floatHeart{0%{opacity:0;transform:translate(-50%,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)), -95px) scale(1.2)}}
-.stars{display:flex;justify-content:center;gap:clamp(14px,5vw,44px);margin:20px 0 12px}
-.star-btn{width:74px;height:74px;border-radius:50%;background:#ffffff0d;border:1px solid #ffffff25;color:#ffe6a4;font-size:37px;display:grid;place-items:center;position:relative}
-.star-btn:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid transparent;transition:.25s}
-.star-btn.active{background:#ffe7a61c;box-shadow:0 0 25px #ffe7a655;color:#fff1b9}
-.star-btn.active:after{border-color:#ffe7a688;box-shadow:0 0 20px #ffe7a655}
-.star-btn small{position:absolute;bottom:-20px;font:10px system-ui,sans-serif;color:#c8cbe4;white-space:nowrap}
-.poem{min-height:116px;padding:18px 20px;text-align:center;margin-top:27px;display:flex;flex-direction:column;justify-content:center}
-.poem .hint{font:12px system-ui,sans-serif;color:#c7cbe5}
-.poem h3{font-size:1.25rem;font-weight:400;color:#ffd4e8;margin:0 0 8px}
-.poem p{font-size:1.05rem;line-height:1.55;margin:0;color:#fff}
-.starfield{animation:skyTwinkle 5s ease-in-out infinite alternate}
-@keyframes skyTwinkle{0%{opacity:.55;filter:brightness(.85)}100%{opacity:1;filter:brightness(1.35)}}
-.moon{animation:moonGlow 4s ease-in-out infinite alternate}
-@keyframes moonGlow{to{box-shadow:0 0 48px #ffe7a6bb,0 0 95px #ffe7a655;transform:scale(1.035)}}
-.house{animation:houseBreathe 5s ease-in-out infinite}
-@keyframes houseBreathe{50%{filter:brightness(1.12);box-shadow:0 0 34px #ffcf8c55}}
-.people{animation:peopleSway 3.6s ease-in-out infinite;transform-origin:bottom center}
-@keyframes peopleSway{0%,100%{translate:0 0}50%{translate:0 -3px}}
-.star-btn{animation:starFloat 3.2s ease-in-out infinite;overflow:visible}
-.star-btn:nth-child(2){animation-delay:.45s}.star-btn:nth-child(3){animation-delay:.9s}
-@keyframes starFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
-.star-btn.active{animation:starChosen 1.5s ease-in-out infinite alternate}
-@keyframes starChosen{to{filter:brightness(1.35);transform:scale(1.08);box-shadow:0 0 32px #ffe7a688}}
-.sky-constellation{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;opacity:0;transition:opacity .8s}
-.sky-constellation.show{opacity:1}
-.sky-constellation .const-star{fill:#fff0b8;filter:drop-shadow(0 0 5px #ffe7a6);animation:constTwinkle 1.7s ease-in-out infinite alternate}
-.sky-constellation .const-heart{fill:none;stroke:#ffd5e7;stroke-width:1.1;stroke-dasharray:3 4;opacity:.65;filter:drop-shadow(0 0 5px #ff9fcb)}
-.sky-constellation text{font:italic 19px Georgia,serif;fill:#ffe1ef;text-anchor:middle;filter:drop-shadow(0 0 7px #ff9fcb)}
-@keyframes constTwinkle{to{opacity:.4;transform:scale(.72);transform-box:fill-box;transform-origin:center}}
-@media(prefers-reduced-motion:reduce){.starfield,.moon,.house,.people,.star-btn,.star-btn.active,.const-star{animation:none!important}}
-.footer{text-align:center;color:#aeb4d5;font:11px system-ui,sans-serif;margin-top:18px}
-.modal{display:none;position:fixed;inset:0;z-index:1000;width:100%;height:100dvh;max-height:100dvh;min-height:0;box-sizing:border-box;padding:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:#090d20c9;backdrop-filter:blur(9px)}
-.modal.show{display:block}
-.letter-paper{max-width:620px;width:100%;margin:18px auto;flex-shrink:0;overflow:visible;background:linear-gradient(145deg,#fff8f3,#ffeaf2);color:#493849;border:1px solid #ffd7e8;border-radius:22px;padding:30px 28px;box-shadow:0 18px 65px #0005;position:relative;animation:letterCardIn .75s cubic-bezier(.18,.78,.22,1) both;}
-@keyframes letterCardIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-
-.envelope-stage{min-height:100dvh;padding:18px 14px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;overflow:visible}
-.envelope-scene{width: min(78vw,290px);height:190px;display:grid;place-items:center;perspective:1000px}
-.envelope-card{position:relative;width:100%;height:160px;border-radius:10px;background:linear-gradient(145deg,#ffe8f0,#f3bfd3);box-shadow:0 18px 50px #0006;border:1px solid #fff8;transform:translateY(15px);animation:envelopeFloat 2s ease-in-out infinite}
-.envelope-card:before{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49.5%,#e7a9c1 50%,transparent 50.8%),linear-gradient(-35deg,transparent 49.5%,#f5c6d8 50%,transparent 50.8%);border-radius:10px}
-.envelope-flap{position:absolute;z-index:3;left:0;top:0;width:100%;height:100%;background:linear-gradient(145deg,#ffd5e5,#e9a9c3);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top center;backface-visibility:visible;transition:transform 1s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 3px 2px #a85c8055)}
-.envelope-heart{position:absolute;z-index:4;top:54px;left:50%;transform:translateX(-50%);font-size:48px;color:#c94e7e;text-shadow:0 4px 14px #c94e7e66;animation:heartPulse 1.1s ease-in-out infinite}
-.envelope-seal{position:absolute;z-index:5;left:50%;top:64px;transform:translateX(-50%);width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#fff0f5;color:#bd4774;font-size:18px;box-shadow:0 2px 8px #8c456044}
-.envelope-caption{font:italic 17px Georgia,serif;color:#ffe0ed;text-align:center;text-shadow:0 2px 14px #ff9fcb66;animation:captionGlow 2s ease-in-out infinite alternate}
-.modal.opening .envelope-flap{transform:rotateX(180deg)}
-.modal.opening .envelope-heart{animation:heartEscape 1.25s .35s ease-in forwards}
-.modal.opening .envelope-card{animation:envelopeDisappear .7s 1.35s ease-in forwards}
-.modal.revealed .envelope-stage{display:none}
-.letter-paper{display:none}
-.modal.revealed .letter-paper{display:block;animation:letterCardIn .9s cubic-bezier(.18,.78,.22,1) both}
-.letter-paragraph{margin:0 0 1em;white-space:pre-wrap;opacity:0;animation:romanticReveal 1.15s cubic-bezier(.2,.75,.2,1) forwards;will-change:opacity,transform}
-@keyframes envelopeFloat{0%,100%{transform:translateY(12px) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1deg)}}
-@keyframes heartPulse{50%{transform:translateX(-50%) scale(1.15);filter:drop-shadow(0 0 12px #e85d91)}}
-@keyframes heartEscape{0%{transform:translateX(-50%) scale(1);opacity:1}65%{transform:translate(-50%,-95px) scale(1.45);opacity:1}100%{transform:translate(-50%,-140px) scale(.5);opacity:0}}
-@keyframes envelopeDisappear{to{opacity:0;transform:translateY(35px) scale(.85);filter:blur(8px)}}
-@keyframes captionGlow{to{opacity:.65;text-shadow:0 0 18px #ff9fcb}}
-@keyframes romanticReveal{0%{opacity:0;transform:translateY(22px) scale(.97);filter:blur(7px);letter-spacing:.025em}55%{opacity:1;filter:blur(0);text-shadow:0 4px 18px #e9a8c877}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0);letter-spacing:normal;text-shadow:0 0 0 transparent}}
-@media(prefers-reduced-motion:reduce){.envelope-card,.envelope-heart,.envelope-caption{animation:none!important}.modal.opening .envelope-flap{transition:none}.letter-paragraph{animation:none;opacity:1;transform:none;filter:none}}
-
-.letter-paper .tiny{font:10px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a47a91}
-.letter-paper h2{font-size:2rem;font-weight:400;margin:12px 0 18px}
-.letter-text{font-size:1.08rem;line-height:1.75;overflow-wrap:anywhere}
-.letter-paragraph{margin:0 0 1em;white-space:pre-wrap;opacity:0;animation:romanticReveal .9s cubic-bezier(.2,.7,.2,1) forwards;will-change:opacity,transform,filter}
-.letter-paragraph:last-child{margin-bottom:0}
-@keyframes romanticReveal{0%{opacity:0;transform:translateY(18px) scale(.985);filter:blur(5px);text-shadow:0 0 0 #e9a8c8}65%{opacity:1;filter:blur(0);text-shadow:0 0 13px #e9a8c855}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0);text-shadow:0 0 0 transparent}}
-.close{margin-top:22px;padding:10px 17px;border-radius:999px;background:#6c4c68;color:#fff}
-@media(prefers-reduced-motion:reduce){.letter-paragraph{animation:none;opacity:1;transform:none;filter:none}}
-@media(max-width:520px){.letter-paper{padding:24px 20px}.modal{padding:12px 10px max(12px,env(safe-area-inset-bottom))}.wrap{padding-top:30px}.letter{padding:20px 16px}.scene-card{padding:12px}.sky{height:285px}.house{bottom:82px}.people{bottom:159px}.roofline{bottom:158px}.heart-burst{bottom:185px}.star-btn{width:65px;height:65px;font-size:32px}.poem{padding:16px 12px}.moon{right:12%;top:25px}}
-
-/* Seccion para seguir conociendonos */
-.discover{display:none;max-width:780px;margin:24px auto 0;padding:24px 22px;text-align:center;opacity:0;transform:translateY(18px)}
-.discover.show{display:block;animation:discoverReveal .9s ease forwards}
-@keyframes discoverReveal{to{opacity:1;transform:translateY(0)}}
-.discover h2{font-size:clamp(1.45rem,4vw,1.9rem);font-weight:400;color:var(--soft);margin:0 0 8px}
-.discover-intro{font:13px/1.65 system-ui,sans-serif;color:#d4d7ec;max-width:520px;margin:0 auto 20px}
-.discover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.discover-item{min-width:0;text-align:left;padding:17px 15px;border:1px solid #ffffff20;border-radius:17px;background:#ffffff0b;color:#fff;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-.discover-item:hover,.discover-item[aria-expanded="true"]{background:#ff9fcb18;border-color:#ffb8d5aa}
-.discover-item .number{display:block;font:10px system-ui,sans-serif;letter-spacing:.16em;color:var(--gold);margin-bottom:10px}
-.discover-item strong{display:block;font:17px/1.3 Georgia,serif;font-weight:400;color:#ffe0ed;margin-bottom:7px}
-.discover-item .prompt{display:block;font:12px/1.55 system-ui,sans-serif;color:#cdd1e8}
-.discover-item .answer{display:none;margin-top:12px;padding-top:11px;border-top:1px solid #ffffff20;font:12px/1.6 system-ui,sans-serif;color:#fff0c9}
-.discover-item[aria-expanded="true"] .answer{display:block}
-.discover-note{margin:19px auto 0;padding:16px 18px;border-radius:16px;background:#ff9fcb12;border:1px solid #ffb8d52b;color:#ffe5ef;font:14px/1.7 Georgia,serif;max-width:620px}
-@media(max-width:620px){.discover{padding:21px 15px}.discover-grid{grid-template-columns:1fr;gap:9px}.discover-item{padding:15px}.discover-item strong{font-size:16px}}
-
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10152c">
+  <meta name="description" content="Un pequeño regalo hecho con cariño.">
+  <title>Para mi jazitaaa &lt;3</title>
+  <link rel="preload" href="style.css" as="style">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="wrap">
-<header><div class="eyebrow">un pequeño detalle hecho con cariño</div><h1>Un universo para ti ✦</h1><p class="subtitle">Hay cosas bonitas que merecen su propio cielo.</p></header>
-<section class="letter card"><h2>Antes de mirar las estrellas…</h2><p>Hay algo que quiero decirte. Preparé esta pequeña sorpresa pensando en ti.</p><button class="open-letter" id="openLetter">♡ Abrir mi carta</button><p class="music-note">El video comenzará cuando abras tu carta. ♡</p></section>
-<div class="modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle"><div class="envelope-stage" id="envelopeStage"><div class="envelope-scene"><div class="envelope-card"><div class="envelope-flap"></div><div class="envelope-heart">♥</div><div class="envelope-seal">♡</div></div></div><p class="envelope-caption">Un pequeño detalle para ti, Jaz…</p></div><div class="letter-paper"><div class="tiny">para alguien muy especial</div><h2 id="letterTitle">Para Jaz ♡</h2><div class="letter-text" id="letterText"></div><button class="close" id="closeLetter">Cerrar con cariño</button></div></div>
-<section class="video-card card" aria-label="Video para Jaz"><div class="scene-heading"><h2>Un video para ti ♡</h2><p>Porque también quería compartirte este pequeño momento.</p></div><video id="specialVideo" class="special-video" controls playsinline preload="metadata"><source src="ssstik.io_1796939139491.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></section>
-<section class="scene-card card"><div class="scene-heading"><h2>Nuestro pequeño rincón</h2><p>Elige una estrella y descubre lo que guarda para ti.</p></div><div class="sky" aria-label="Una casita en una colina bajo un cielo estrellado"><div class="starfield"></div><div class="moon"></div><div class="hill"></div><div class="house"><div class="roof"></div><div class="window"></div><div class="door"></div></div><div class="roofline"></div><div class="people" id="people"><div class="person"><div class="head"></div><div class="body"></div></div><div class="person two"><div class="head"></div><div class="body"></div></div></div><div class="heart-burst" id="heartBurst"></div><svg class="sky-constellation" id="skyConstellation" viewBox="0 0 600 310" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
-<div class="stars"><button class="star-btn" data-star="0" aria-label="Primera estrella">✦<small>Estrella 1</small></button><button class="star-btn" data-star="1" aria-label="Segunda estrella">✦<small>Estrella 2</small></button><button class="star-btn" data-star="2" aria-label="Tercera estrella">✦<small>Estrella 3</small></button></div><div class="poem card" aria-live="polite" id="poem"><div class="hint">Toca una de las tres estrellas ✨</div></div></section>
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="petal-layer" id="petals" aria-hidden="true"></div>
+  <main class="story" id="story">
+    <section class="intro" id="intro">
+      <div class="intro-glow" aria-hidden="true"></div>
+      <div class="tiny-heart" aria-hidden="true">♡</div>
+      <p class="eyebrow">un pequeño detalle para alguien especial</p>
+      <h1>Hay algo que<br><em>quería regalarte...</em></h1>
+      <p class="intro-copy">No es una gran historia, solo un ratito bonito que imaginé para ti.</p>
+      <button class="start-button" id="startButton" type="button">Para ti, mi jazitaaa &lt;3 <span>✧</span></button>
+      <p class="tap-note">ponte cómoda y toca aquí ♡</p>
+    </section>
 
-<section class="discover card" id="discoverSection" aria-labelledby="discoverTitle" aria-hidden="true">
-  <h2 id="discoverTitle">Todavía me quedan muchas cosas por descubrir de ti ♡</h2>
-  <p class="discover-intro">No quiero adelantar el tiempo; me gusta conocerte poquito a poquito. Así que aquí van tres curiosidades que me encantaría descubrir de ti.</p>
-  <div class="discover-grid">
-    <button class="discover-item" type="button" aria-expanded="false">
-      <span class="number">01 · UNA CANCIÓN</span>
-      <strong>Tu canción favorita</strong>
-      <span class="prompt">Esa que podrías escuchar mil veces y no cansarte.</span>
-      <span class="answer">Quiero conocerla… quizá algún día se convierta también en una de mis favoritas.</span>
-    </button>
-    <button class="discover-item" type="button" aria-expanded="false">
-      <span class="number">02 · UN LUGAR</span>
-      <strong>Ese lugar especial</strong>
-      <span class="prompt">El sitio que siempre has querido conocer, aunque sea solo por imaginarlo.</span>
-      <span class="answer">Me gustaría escuchar por qué lo elegiste y qué es lo que tanto te llama de ese lugar.</span>
-    </button>
-    <button class="discover-item" type="button" aria-expanded="false">
-      <span class="number">03 · TUS PEQUEÑAS COSAS</span>
-      <strong>Lo que te hace feliz</strong>
-      <span class="prompt">Tus gustos, tus ocurrencias y esas cositas que te sacan una sonrisa.</span>
-      <span class="answer">Porque hasta los detalles más pequeños ayudan a conocer lo bonito que hay en alguien.</span>
-    </button>
-  </div>
-  <p class="discover-note">Por ahora no necesito saber qué pasará después. Me basta con seguir conociéndote, hacerte sonreír y demostrarte con calma que me gustas. Sin prisas y sin presión. ❤️</p>
-</section>
-
-<p class="footer">Hecho especialmente para sacarte una sonrisa. ♡</p>
-</main>
-<script>
-const poems=[{title:"Primera estrella",text:"Si pudiera pedir un deseo, sería que nunca te falten motivos para sonreír. Porque tu sonrisa tiene algo que hace más bonito cualquier día."},{title:"Segunda estrella",text:"No sé qué tenga preparado el destino, pero me gusta coincidir contigo. A veces, las personas más especiales llegan sin hacer ruido."},{title:"Tercera estrella",text:"Si alguna noche miras al cielo, recuerda que en algún lugar hay alguien que sonríe cuando piensa en ti. Y sí… ese alguien soy yo. ♡"}];
-const letter=`Para Jaz, una niña muy especial para mí. ❤️
-
-Sé que apenas llevamos tres semanas hablando y que quizás es muy poquito tiempo para decir todo esto, pero hay algo que quiero que sepas...
-
-Me gustas muchísimo, Jaz. Y no solamente por lo bonita que eres, sino por esa manera que tienes de hacer que mis días sean un poquito más bonitos sin siquiera darte cuenta.
-
-Tal vez ya te he dicho muchas veces que me gustas y que me encantas, y puede que hasta te haya aburrido de tanto repetirlo jajaja, pero es que no quiero que se te olvide ni por un segundo lo especial que te estás volviendo para mí.
-
-No sé si te pase lo mismo que a mí, ni tampoco sé qué nos tenga preparado el futuro, pero si hay algo que sí tengo claro es que me encantaría seguir conociéndote, descubrir cada vez más de ti, compartir momentos bonitos y ser una razón más para que sonrías.
-
-No quiero apresurar nada ni que sientas que tienes que corresponderme. Simplemente quiero que disfrutes esto tanto como yo y que, si algún día me das la oportunidad, pueda demostrarte con hechos todo eso tan bonito que hoy intento expresarte con palabras.
-
-Y por favor, no me quites de tu corazoncito, que yo ya estoy guardando un lugar muy especial para ti en el mío. 🥺❤️
-
-Gracias por estas tres semanitas, Jaz. No sé qué pueda pasar mañana, pero hoy me alegra muchísimo haberte conocido.
-
-Con muchísimo cariño, alguien a quien le encantas más de lo que imaginas. ❤️`;
-const modal=document.getElementById("letterModal"),letterText=document.getElementById("letterText");
-let revealTimer;
-
-document.getElementById("openLetter").addEventListener("click", function () {
-    const video = document.getElementById("specialVideo");
-
-    clearTimeout(revealTimer);
-    modal.classList.remove("revealed", "opening");
-    modal.classList.add("show");
-    modal.scrollTop = 0;
-
-    letterText.replaceChildren();
-
-    const paragraphs = letter.split(/\n\n+/);
-
-    paragraphs.forEach(function (part, index) {
-        const paragraph = document.createElement("p");
-        paragraph.className = "letter-paragraph";
-        paragraph.textContent = part;
-        paragraph.style.animationDelay = (index * 0.24) + "s";
-        letterText.appendChild(paragraph);
-    });
-
-    video.play().catch(function () {});
-    void modal.offsetWidth;
-    modal.classList.add("opening");
-
-    revealTimer = setTimeout(function () {
-        modal.classList.remove("opening");
-        modal.classList.add("revealed");
-        modal.scrollTop = 0;
-    }, 2200);
-});
-
-function closeModal() {
-    clearTimeout(revealTimer);
-    modal.classList.remove("show", "opening", "revealed");
-}
-
-document.getElementById("closeLetter").addEventListener("click", closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-const poemBox=document.getElementById("poem"),people=document.getElementById("people"),burst=document.getElementById("heartBurst"),constellation=document.getElementById("skyConstellation"),chosenStars=new Set();
-function revealConstellation(){const points=[];for(let i=0;i<42;i++){const t=Math.PI*2*i/42,x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);points.push({x:300+x*8.2,y:142-y*7.1})}constellation.innerHTML='<path class="const-heart" d="M300 70 C250 25 185 78 300 205 C415 78 350 25 300 70"/>'+points.map((p,i)=>'<circle class="const-star" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(i%4===0?3.1:2)+'" style="animation-delay:'+(i%9)*.13+'s"/>').join('')+'<text x="300" y="151">Me gustas</text>';constellation.classList.add("show");poemBox.innerHTML='<h3>Un mensaje entre estrellas ❤️</h3><p>Las tres estrellas tenían algo que decirte… me gustas, Jaz. Muchísimo. ♡</p>';people.classList.add("loved");burst.innerHTML="";["♥","♡","✧","♥","♡","♥","✧","♡"].forEach((symbol,i)=>{const heart=document.createElement("span");heart.className="heart";heart.textContent=symbol;heart.style.setProperty("--dx",((i-3.5)*23)+"px");heart.style.animationDelay=(i*75)+"ms";heart.style.left=((i-3.5)*4)+"px";burst.appendChild(heart)})}
-function revealDiscoverSection(){
-  const discoverSection=document.getElementById("discoverSection");
-  discoverSection.classList.add("show");
-  discoverSection.setAttribute("aria-hidden","false");
-  setTimeout(function(){
-    discoverSection.scrollIntoView({behavior:"smooth",block:"start"});
-  },650);
-}
-document.querySelectorAll(".star-btn").forEach(btn=>btn.addEventListener("click",()=>{const index=Number(btn.dataset.star);if(chosenStars.has(index))return;chosenStars.add(index);btn.classList.add("active");btn.setAttribute("aria-pressed","true");const poem=poems[index];poemBox.innerHTML='<h3>'+poem.title+'</h3><p>'+poem.text+'</p>';people.classList.add("loved");burst.innerHTML="";["♥","♡","♥","✧","♥","♡","♥"].forEach((symbol,i)=>{const heart=document.createElement("span");heart.className="heart";heart.textContent=symbol;heart.style.setProperty("--dx",(i-3)*17+"px");heart.style.animationDelay=i*65+"ms";heart.style.left=(i-3)*4+"px";burst.appendChild(heart)});setTimeout(()=>{if(burst.childElementCount)burst.innerHTML=""},2300);if(chosenStars.size===3){revealConstellation();revealDiscoverSection()}}));
-
-document.querySelectorAll(".discover-item").forEach(function(item){
-  item.addEventListener("click",function(){
-    const willOpen=item.getAttribute("aria-expanded")!=="true";
-    document.querySelectorAll(".discover-item").forEach(function(other){
-      other.setAttribute("aria-expanded","false");
-    });
-    item.setAttribute("aria-expanded",String(willOpen));
-  });
-});
-
-</script>
+    <section class="movie hidden" id="movie" aria-live="polite">
+      <div class="topline"><span>un pedacito de mi corazón</span><span id="clock">00:00 / 01:00</span></div>
+      <div class="progress"><span id="progress"></span></div>
+      <div class="scene" id="scene">
+        <div class="scene-number" id="sceneNumber">01 / 05</div>
+        <div class="art" id="art">
+          <svg class="characters" viewBox="0 0 340 270" role="img" aria-label="Dos personajes ilustrados bajo un cielo de estrellas">
+            <g class="sparkle-eyes" fill="#fff6ce"><circle cx="110" cy="85" r="3"/><circle cx="126" cy="85" r="3"/><path d="M110 75v-8m16 8v-8" stroke="#fff6ce" stroke-width="2" stroke-linecap="round"/></g>
+            <g class="girl">
+              <path d="M73 100Q61 34 118 29Q174 31 166 105L157 166H78Z" fill="#e98ab9"/>
+              <ellipse cx="119" cy="96" rx="43" ry="49" fill="#ffd8d4"/>
+              <path d="M77 91Q68 38 116 31Q163 28 164 86Q143 66 124 60Q104 84 77 91Z" fill="#ed8fbd"/>
+              <path d="M80 87Q72 126 89 146L75 160Q59 123 68 82Z" fill="#d96da7"/>
+              <path d="M158 82Q177 121 151 158L143 141Q159 108 146 75Z" fill="#d96da7"/>
+              <ellipse cx="104" cy="99" rx="7" ry="9" fill="#fff"/><ellipse cx="135" cy="99" rx="7" ry="9" fill="#fff"/>
+              <circle cx="105" cy="100" r="4.4" fill="#6675b9"/><circle cx="136" cy="100" r="4.4" fill="#6675b9"/>
+              <circle cx="106" cy="98" r="1.8" fill="#fff"/><circle cx="137" cy="98" r="1.8" fill="#fff"/>
+              <path d="M111 119Q120 129 130 118" fill="none" stroke="#c85e82" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="91" cy="115" rx="9" ry="4" fill="#f6a2a4" opacity=".7"/><ellipse cx="146" cy="115" rx="9" ry="4" fill="#f6a2a4" opacity=".7"/>
+              <path d="M85 151Q119 137 153 151L174 237H61Z" fill="#f5a7cb"/>
+              <path d="M101 156L119 176L137 156" fill="none" stroke="#ffe8f2" stroke-width="4"/>
+            </g>
+            <g class="boy">
+              <path d="M205 102Q196 40 245 36Q294 36 292 106L283 160H211Z" fill="#302b4a"/>
+              <ellipse cx="249" cy="99" rx="40" ry="47" fill="#e9bda9"/>
+              <path d="M209 89Q202 48 241 37Q280 29 291 77Q270 68 256 57Q239 77 209 89Z" fill="#302b4a"/>
+              <path d="M220 98q7-7 14 0m15 0q7-7 14 0" fill="none" stroke="#51415a" stroke-width="3" stroke-linecap="round"/>
+              <path d="M240 119q9 7 17-1" fill="none" stroke="#a85d69" stroke-width="3" stroke-linecap="round"/>
+              <path d="M218 150Q248 139 279 151L302 237H193Z" fill="#8190c8"/>
+              <path d="M234 151L248 169L263 151" fill="none" stroke="#dbe4ff" stroke-width="4"/>
+            </g>
+            <g class="floating-hearts" fill="#ff9ecb"><path d="M177 63c-12-11-25 7 0 24 25-17 12-35 0-24Z"/><path d="M185 113c-7-7-15 4 0 15 15-11 7-22 0-15Z"/></g>
+          </svg>
+        </div>
+        <div class="scene-copy">
+          <p class="scene-kicker" id="kicker">desde que apareciste...</p>
+          <h2 id="line">Tus ojos reflejan tu brillo</h2>
+          <p class="subline" id="subline">Hay miradas que hacen que todo se sienta un poquito más bonito.</p>
+        </div>
+      </div>
+      <div class="bottomline"><span id="sceneHint">una historia en cinco pequeños momentos</span><span class="sound">♫ <span id="soundState">sonando</span></span></div>
+    </section>
+    <section class="ending hidden" id="ending">
+      <div class="ending-stars">✦　♡　✧</div>
+      <p class="eyebrow">y eso era todo...</p>
+      <h2>Gracias por ser<br><em>tú, Jaz.</em></h2>
+      <p class="final-message">No sé qué nos espera, pero me alegra coincidir contigo. Sin prisas, sin promesas... solo quería regalarte este pedacito de lo que siento. ♡</p>
+      <p class="signature">con cariño, de alguien que sonríe al pensarte</p>
+      <button class="again-button" id="againButton" type="button">Ver otra vez ↻</button>
+    </section>
+  </main>
+  <audio id="song" src="cancion.mp3" preload="auto"></audio>
+  <script src="lyrics.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
