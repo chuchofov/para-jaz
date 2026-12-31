@@ -53,3 +53,14 @@ h1 em,h2 em{color:var(--pink);font-style:italic}
 @keyframes heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.16)}24%{transform:scale(1)}}
 @media(max-height:700px){.scene{min-height:400px;padding-top:12px;padding-bottom:14px}.art{max-width:290px}.characters{max-height:220px}.scene-copy{min-height:112px}.progress{margin-bottom:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.lyric-line{position:relative;z-index:2;min-height:28px;max-width:290px;margin:9px auto 0;padding:6px 12px;border-radius:14px;background:#f3b4d51a;color:#ffe4f0;font:italic 13px/1.5 Georgia,serif;text-wrap:balance}
+.lyric-line:empty{display:none}
+.lyric-in{animation:lyricReveal .55s ease both}
+@keyframes lyricReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.sync-panel{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;padding:13px;border:1px solid #f3b1d077;border-radius:18px;background:#11152beF;box-shadow:0 8px 35px #0008;font:12px system-ui,sans-serif}
+.sync-panel b{width:100%;text-align:center;color:#ffd8e9;letter-spacing:.08em}
+.sync-panel span{font-variant-numeric:tabular-nums;color:#fff;font-weight:700}
+.sync-panel button{border:1px solid #f3b1d0;background:#e99bc4;color:#21162c;border-radius:20px;padding:9px 13px;font:600 11px system-ui,sans-serif}
+.sync-panel small{width:100%;text-align:center;color:#c7c2d7;line-height:1.4}
+body.sync-mode{padding-bottom:125px}
